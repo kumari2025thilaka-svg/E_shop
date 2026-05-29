@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>මගේ online කඩේ - භාණ්ඩ එකතුව</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        
+        /* භාණ්ඩ පේළියට හැඩගැන්වීම */
+        .product-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 30px; }
+        
+        /* එක භාණ්ඩ පෙට්ටියක් (Card) */
+        .product-card { background: white; border: 1px solid #ddd; border-radius: 8px; width: 250px; padding: 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .product-card img { max-width: 100%; height: 180px; object-fit: cover; border-radius: 4px; }
+        .product-title { font-size: 18px; font-weight: bold; margin: 10px 0; color: #222; }
+        .product-price { color: #e44d26; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+        
+        /* බාස්කට් එකට දාන බොත්තම */
+        .btn-add-cart { background-color: #007bff; color: white; border: none; padding: 10px 15px; width: 100%; border-radius: 5px; cursor: pointer; font-size: 14px; transition: 0.2s; }
+        .btn-add-cart:hover { background-color: #0056b3; }
+        
+        /* Basket Counter Display */
+        .cart-status { text-align: right; margin-right: 50px; font-size: 16px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>අපගේ නිෂ්පාදන (Our Products)</h1>
+    
+    <!-- බාස්කට් එකේ දැනට තියෙන ගණන පෙන්වීමට -->
+    <div class="cart-status">🛒 බාස්කට් එකේ ඇති ද්‍රව්‍ය ගණන: <span id="cart-count">0</span></div>
+
+    <div class="product-container">
+
+        <!-- 1. ටොච් (Torch) -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1554744512-d6c603f27c54?w=400" alt="Flashlight Torch">
+            <div class="product-title">Powerful LED ටොච් එක</div>
+            <div class="product-price">රු. 1,250.00</div>
+            <button class="btn-add-cart" onclick="addToCart('LED ටොච් එක')">Add to Cart</button>
+        </div>
+
+        <!-- 2. ඇඳුම් (Clothing) -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400" alt="T-Shirt">
+            <div class="product-title">පිරිමි ටී-ෂර්ට් (Casual T-Shirt)</div>
+            <div class="product-price">රු. 1,850.00</div>
+            <button class="btn-add-cart" onclick="addToCart('ටී-ෂර්ට්')">Add to Cart</button>
+        </div>
+
+        <!-- 3. බල්බ් (Light Bulb) -->
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1550537687-c91072c4792d?w=400" alt="LED Bulb">
+            <div class="product-title">12W LED බල්බ් එක (Energy Saver)</div>
+            <div class="product-price">රු. 450.00</div>
+            <button class="btn-add-cart" onclick="addToCart('LED බල්බ් එක')">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <script>
+        // බාස්කට් එකට බඩු එකතු කිරීමේ සරල ජාවාස්ක්‍රිප්ට් කේතය
+        let itemsCount = 0;
+        
+        function addToCart(itemName) {
+            itemsCount++;
+            document.getElementById('cart-count').innerText = itemsCount;
+            alert(itemName + " සාර්ථකව බාස්කට් එකට ඇතුලත් කලා!");
+        }
+    </script>
+
+</body>
+</html>
